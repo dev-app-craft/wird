@@ -1,0 +1,31 @@
+# Gradle و مخرجات البناء
+.gradle/
+build/
+app/build/
+.kotlin/
+*.iml
+.idea/
+.cxx/
+captures/
+*.log
+
+# إعدادات محلية (مسار Android SDK)
+local.properties
+
+# مفاتيح التوقيع (تُنشأ محلياً — راجع README)
+keystore/
+*.jks
+*.keystore
+
+# مجلدات عمل داخلية
+.scratch/
+.mlai/
+prompts/
+PROGRESS.md
+
+# نسخة الأصول الأصلية (التطبيق يستخدم app/src/main/assets/wird_assets)
+/assets/
+
+# ملفات النظام
+.DS_Store
+Thumbs.db
