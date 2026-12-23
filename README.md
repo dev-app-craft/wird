@@ -23,9 +23,9 @@
 
 ## الإهداء — صدقة جارية
 
-> هذا التطبيق صدقة جارية على روح والدنا الطاهر **يحياوي محمد** رحمه الله وغفر له، ونسأل الله أن يجعله في ميزان حسناته، وأن ينفع به كل من قرأ فيه ذكراً أو دعا له.
+> هذا التطبيق صدقة جارية على روح والدنا الطاهر **يحياوي أمحمد** رحمه الله وغفر له، ونسأل الله أن يجعله في ميزان حسناته، وأن ينفع به كل من قرأ فيه ذكراً أو دعا له.
 
-تظهر هذه الإهداء في شاشة الافتتاح، وتُعرض مخطوطة **«هذا التطبيق صدقة جارية على روح والدي الطاهر يحياوي محمد رحمه الله وغفر له»** في أسفل القائمة الجانبية.
+تظهر هذه الإهداء في شاشة الافتتاح، وتُعرض مخطوطة **«هذا التطبيق صدقة جارية على روح والدي الطاهر يحياوي أمحمد رحمه الله وغفر له»** في أسفل القائمة الجانبية.
 
 ## لقطات الشاشة
 
@@ -55,16 +55,18 @@
 ### للمستخدمين
 
 1. افتح صفحة الإصدارات: **[github.com/dev-app-craft/wird/releases/latest](https://github.com/dev-app-craft/wird/releases/latest)**
-2. حمّل الملف **`wird-v1.0.0.apk`** من قسم Assets في الإصدار.
-   - رابط مباشر: [تحميل wird-v1.0.0.apk](https://github.com/dev-app-craft/wird/releases/download/v1.0.0/wird-v1.0.0.apk)
+2. حمّل الملف **`wird-v1.0.1.apk`** من قسم Assets في الإصدار.
+   - رابط مباشر: [تحميل wird-v1.0.1.apk](https://github.com/dev-app-craft/wird/releases/latest/download/wird-v1.0.1.apk)
 3. على الهاتف: افتح الملف المحمّل، وإذا طلب النظام السماح بالتثبيت من هذا المصدر فاسمح بذلك من الإعدادات ثم أكمل التثبيت.
 4. افتح تطبيق **وِرْد** وابدأ.
+
+> **ملاحظة Google Play Protect**: التطبيق آمن ومفتوح المصدر بالكامل — إذا ظهرت رسالة حظر من Google Play Protect لأن التطبيق من خارج المتجر، اضغط (مزيد من التفاصيل) ثم (التثبيت على أي حال).
 
 > **المتطلبات**: أندرويد 7.0 (API 24) أو أحدث.
 
 ### ملاحظة حول التوقيع
 
-الملف المرفق في الإصدارات هو نسخة **Debug APK** موقّعة بمفتاح تطوير تجريبي. يكفي لتثبيت التطبيق واستخدامه الشخصي. إذا رغبت في نشر التطبيق على Google Play فستحتاج إلى مفتاح إصدار خاص بك.
+الملف المرفق في الإصدارات هو **Release APK** موقّع بمفتاح إصدار مخصص وثابت للتطبيق (غير مفتاح التطوير) مع تفعيل توقيع APK Signature Scheme v2/v3. التوقيع يشمل فقط الإذنين الضروريين: `POST_NOTIFICATIONS` و`VIBRATE`. الملفات المرفوعة في الإصدارات تُبنى وتوقَّع على جهاز المطوّر بمفتاح الإصدار الخاص به.
 
 ## البناء للمطورين
 
@@ -99,11 +101,33 @@ keytool -genkeypair -v -keystore keystore/wird-debug.keystore \
 
 > `keytool` موجود ضمن JDK 17. على ويندوز استخدم `keytool.exe` من مجلد `bin` داخل JDK.
 
+### مفتاح توقيع الإصدار (Release Keystore)
+
+ملف `keystore.properties` ومفتاح الإصدار غير مرفوعين إلى المستودع. لبناء نسخة Release موقّعة، أنشئ مفتاحاً ثابتاً مرة واحدة ثم سجّل بياناته في `keystore.properties` في جذر المشروع:
+
+```bash
+keytool -genkeypair -v -keystore keystore/wird-release.keystore \
+  -alias wird -keyalg RSA -keysize 4096 -validity 10000 \
+  -dname "CN=Wird App, O=Wird, C=DZ"
+```
+
+```properties
+storeFile=keystore/wird-release.keystore
+storePassword=كلمة_مرور_المفتاح
+keyAlias=wird
+keyPassword=كلمة_مرور_المفتاح
+```
+
+> احتفظ بالمفتاح و`keystore.properties` في مكان آمن: كل تحديث لاحق يجب أن يُوقَّع بنفس المفتاح حتى يقبل النظام التثبيت فوق النسخة السابقة.
+
 ### عبر سطر الأوامر (Gradle)
 
 ```bash
 # نسخة Debug
 ./gradlew :app:assembleDebug
+
+# نسخة Release موقّعة (v2/v3)
+./gradlew :app:assembleRelease
 
 # على ويندوز
 gradlew.bat :app:assembleDebug
@@ -113,6 +137,7 @@ gradlew.bat :app:assembleDebug
 
 ```
 app/build/outputs/apk/debug/app-debug.apk
+app/build/outputs/apk/release/app-release.apk
 ```
 
 وتثبيته على هاتف موصول عبر USB:
@@ -159,6 +184,6 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 <div align="center">
 
-**اللهم اجعله صدقة جارية على روح والدنا يحياوي محمد رحمه الله وغفر له**
+**اللهم اجعله صدقة جارية على روح والدنا يحياوي أمحمد رحمه الله وغفر له**
 
 </div>

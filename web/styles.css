@@ -311,7 +311,27 @@ button { font: inherit; color: inherit; cursor: pointer; }
   display: flex;
   flex-wrap: wrap;
   gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+}
+.play-protect-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 60ch;
   margin-bottom: var(--sp-5);
+  padding: 10px 14px;
+  border: 1px solid rgba(196, 164, 132, 0.35);
+  border-radius: 14px;
+  background: rgba(247, 230, 212, 0.55);
+  font-size: var(--fs-xs);
+  line-height: 1.8;
+  color: var(--muted);
+}
+.play-protect-note .icon-svg {
+  width: 18px;
+  height: 18px;
+  margin-top: 4px;
+  color: var(--accent-strong);
 }
 .hero-meta {
   display: flex;

@@ -29,3 +29,6 @@ PROGRESS.md
 # ملفات النظام
 .DS_Store
 Thumbs.db
+
+# إعدادات مفتاح الإصدار
+keystore.properties
